@@ -1,1 +1,19 @@
-buy_me_a_coffee: louisdev
+# Step 7 placeholder. Removed upstream Arnis's buy_me_a_coffee: louisdev so
+# this fork does not funnel sponsorships to upstream's account.
+#
+# Uncomment a line and fill in the username/URL once the corresponding
+# Atlasmc account is set up. Each enabled platform shows up as a "Sponsor"
+# button at the top of the GitHub repo page.
+#
+# See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+# for the full list of supported platforms.
+
+# github: [kodekaze1]              # GitHub Sponsors username (or list of usernames).
+# open_collective: atlasmc       # Open Collective slug.
+# ko_fi:                         # Ko-fi username.
+# patreon:                       # Patreon username.
+# liberapay:                     # Liberapay username.
+# polar:                         # Polar.sh username.
+# buy_me_a_coffee:               # Buy Me a Coffee username.
+# custom:                        # List of custom URLs (e.g. a paid hosted tier).
+#   - https://atlasmc.example/sponsor
