@@ -1,9 +1,7 @@
 export const licenseText = `
-<b>Made with ♥️ in Munich by Louis Erbkamm</b>
+<b>Atlasmc — fork of Arnis by Louis Erbkamm.</b>
 
-<p>For a full list of contributors, please refer to the <a href="https://github.com/louis-e/arnis/graphs/contributors" style="color: inherit;" target="_blank">Github contributors page</a>. Logo made by nxfx21.
-
-<p style="color: #ff8686;"><b>Download Arnis only from the official source:</b> <a href="https://arnismc.com" style="color: inherit;" target="_blank">https://arnismc.com</a> or <a href="https://github.com/louis-e/arnis" style="color: inherit;" target="_blank">https://github.com/louis-e/arnis/</a>. Every other website providing a download and claiming to be affiliated with the project is unofficial and may be malicious.</p>
+<p>The original <a href="https://github.com/louis-e/arnis" style="color: inherit;" target="_blank">Arnis</a> project was made with ♥️ in Munich by Louis Erbkamm. The Arnis logo is by nxfx21. For a full list of upstream contributors, see the <a href="https://github.com/louis-e/arnis/graphs/contributors" style="color: inherit;" target="_blank">Arnis contributors page</a>. See the bundled <code>NOTICE</code> file for the list of modifications made by the Atlasmc fork.</p>
 
 <p><b>Third-Party Map Data and Tile Services:</b></p>
 <p>This application uses map tiles from multiple providers, each with their own licensing requirements:</p>
@@ -48,9 +46,8 @@ Land cover classification data provided by the <a href="https://esa-worldcover.o
 Bedrock Edition world format support uses the <a href="https://github.com/bedrock-crustaceans/bedrock-rs" style="color: inherit;" target="_blank">bedrock-rs</a> library, licensed under the Apache License 2.0.
 <br><br>
 
-<p><b>Privacy Policy:</b></p>
-If you consent to telemetry data collection, please review our Privacy Policy at:
-<a href="https://arnismc.com/privacypolicy.html" style="color: inherit;" target="_blank">https://arnismc.com/privacypolicy.html</a>.
+<p><b>Telemetry:</b></p>
+Atlasmc has telemetry disabled by default and does not transmit any data to upstream Arnis or arnismc.com. If you fork Atlasmc and add your own telemetry endpoint, document the privacy policy here.
 
 <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
 
@@ -112,7 +109,7 @@ You may add Your own copyright statement to Your modifications andmay provide ad
 
 END OF TERMS AND CONDITIONS
 
-Copyright ${new Date().getFullYear()} Louis Erbkamm
+Copyright (c) 2022-2026 Louis Erbkamm (louis-e), and the Atlasmc contributors from 2026 onward.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License athttp://www.apache.org/licenses/LICENSE-2.0
 

@@ -1,102 +1,91 @@
-<img src="assets/git/banner.png" width="100%" alt="Banner">
+# Atlasmc
 
-# Arnis [![CI Build Status](https://github.com/louis-e/arnis/actions/workflows/ci-build.yml/badge.svg)](https://github.com/louis-e/arnis/actions) [<img alt="GitHub Release" src="https://img.shields.io/github/v/release/louis-e/arnis" />](https://github.com/louis-e/arnis/releases) [<img alt="GitHub Downloads (all assets, all releases" src="https://img.shields.io/github/downloads/louis-e/arnis/total" />](https://github.com/louis-e/arnis/releases) [![Download here](https://img.shields.io/badge/Download-here-green)](https://github.com/louis-e/arnis/releases) [![Discord](https://img.shields.io/discord/1326192999738249267?label=Discord&color=%237289da)](https://discord.gg/mA2g69Fhxq)
+> Generate real-world locations in Minecraft Java Edition (1.17+) and Bedrock Edition.
 
-Arnis creates complex and accurate Minecraft Java Edition (1.17+) and Bedrock Edition worlds that reflect real-world geography, topography, and architecture.
+**Atlasmc is a fork of [Arnis](https://github.com/louis-e/arnis) by [Louis Erbkamm](https://github.com/louis-e), licensed under Apache-2.0. See [NOTICE](NOTICE) for attribution and a list of modifications.**
 
-This free and open source project is designed to handle large-scale geographic data from the real world and generate detailed Minecraft worlds. The algorithm processes geospatial data from OpenStreetMap as well as elevation data to create an accurate Minecraft representation of terrain and architecture.
-Generate your hometown, big cities, and natural landscapes with ease!
+Atlasmc creates Minecraft worlds that reflect real-world geography, topography, and architecture by processing OpenStreetMap[^1] data alongside multi-source elevation tiles (AWS Terrain Tiles, USGS 3DEP, IGN France, IGN España, GSI Japan) and ESA WorldCover satellite land-cover data.
 
-_**Want mobile generation or larger map sizes?** [MapSmith](https://arnismc.com/mapsmith/) generates worlds in your browser, no install required._
+## Status
 
-![Minecraft Preview](assets/git/preview.jpg)
-<i>This GitHub page and [arnismc.com](https://arnismc.com) are the only official project websites. Do not download Arnis from any other website.</i>
+This fork is in early rebrand and is not yet packaged for release. The codebase compiles and runs from source; pre-built binaries, an installer, signed releases, and a hosted web generator are pending the items in [the rebuild plan](#rebuild-plan).
 
-## :keyboard: Usage
-<img width="60%" src="assets/git/gui.png"><br>
-Download the [latest release](https://github.com/louis-e/arnis/releases/) or [compile](#trophy-open-source) the project on your own.
+## Usage
 
-Choose your area on the map using the rectangle tool and select your Minecraft world - then simply click on <i>Start Generation</i>!
-Additionally, you can customize various generation settings, such as world scale, spawn point, or building interior generation.
+Open the app, choose your area on the map using the rectangle tool, select your Minecraft world (Java) or output folder (Bedrock), then click **Start Generation**. Settings cover world scale, spawn point, building interior generation, terrain-only mode, build-height extension via a bundled datapack/behavior pack, map rotation, and more.
 
-## 📚 Documentation
+For Bedrock output, a `.mcworld` file is written to your Desktop and can be imported into Minecraft Bedrock on Windows, iOS, Android, or Minecraft Education.
 
-<img src="assets/git/documentation.png" width="100%" alt="Banner">
+## Building from source
 
-Full documentation is available in the [GitHub Wiki](https://github.com/louis-e/arnis/wiki/), covering topics such as technical explanations, FAQs, contribution guidelines and roadmaps.
+Prerequisites:
 
-[backgroundvid.webm](https://github.com/user-attachments/assets/420acc19-a850-418e-8397-1a45b05582ab)
+- [Rust](https://rustup.rs) stable (1.95 or newer).
+- On Windows: Visual Studio 2022 Build Tools with the "Desktop development with C++" workload (provides `link.exe`).
+- On Linux: GTK and WebKitGTK development packages (`gtk3`, `pango`, `glib`, `webkit2gtk-4.1`, `libsoup-3`); see `flake.nix` for the full Nix-based setup.
 
-## :trophy: Open Source
-#### Key objectives of this project
-- **Modularity**: Ensure that all components (e.g., data fetching, processing, and world generation) are cleanly separated into distinct modules for better maintainability and scalability.
-- **Performance Optimization**: We aim to maintain strong performance and fast world generation.
-- **Comprehensive Documentation**: Detailed in-code documentation for a clear structure and logic.
-- **User-Friendly Experience**: Focus on making the project easy to use for end users.
-- **Cross-Platform Support**: We want this project to run smoothly on Windows, macOS, and Linux.
+Build commands:
 
-#### How to contribute
-This project is open source and welcomes contributions from everyone! Whether you're interested in fixing bugs, improving performance, adding new features, or enhancing documentation, your input is valuable. Simply fork the repository, make your changes, and submit a pull request. Please respect the above-mentioned key objectives. Contributions of all levels are appreciated, and your efforts help improve this tool for everyone.
+```sh
+# GUI build (default — Tauri desktop app)
+cargo run
 
-Command line Build: ```cargo run --no-default-features -- --terrain --path="C:/YOUR_PATH/.minecraft/saves/worldname" --bbox="min_lat,min_lng,max_lat,max_lng"```<br>
-GUI Build: ```cargo run```<br>
+# CLI build (no GUI dependencies)
+cargo run --no-default-features -- --terrain --path="C:/YOUR_PATH/.minecraft/saves/worldname" --bbox="min_lat,min_lng,max_lat,max_lng"
+```
 
-After your pull request is merged, I will take care of regularly creating update releases which will include your changes.
+Nix users can run directly from the flake (once the fork is published to a Git host):
 
-If you are using Nix, you can run the program directly with `nix run github:louis-e/arnis -- --terrain --path=YOUR_PATH/.minecraft/saves/worldname --bbox="min_lat,min_lng,max_lat,max_lng"`
+```sh
+nix run github:YOUR_REMOTE/atlasmc -- --terrain --path=YOUR_PATH/.minecraft/saves/worldname --bbox="min_lat,min_lng,max_lat,max_lng"
+```
 
-## :star: Star History
+## Project objectives
 
-<a href="https://star-history.com/#louis-e/arnis&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=louis-e/arnis&Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=louis-e/arnis&Date&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=louis-e/arnis&Date&type=Date" />
- </picture>
-</a>
+- **Modularity** — keep data fetching, processing, and world generation in distinct modules.
+- **Performance** — fast generation across large bounding boxes.
+- **Documentation** — clear in-code documentation and an external docs site (pending).
+- **User experience** — approachable for end users; CLI for advanced workflows.
+- **Cross-platform** — Windows, macOS, and Linux.
 
-## :newspaper: Academic & Press Recognition
+## Rebuild plan
 
-<img src="assets/git/recognition.png" width="100%" alt="Banner">
+Atlasmc's rebrand and modernization is tracked as a nine-step plan:
 
-Arnis has been recognized in various academic and press publications after gaining more attention in December 2024.
+1. **Rename and identity** — rebrand the package, binary, Tauri identifier, and Linux desktop entry; remove upstream-only network endpoints. *(complete)*
+2. **License and attribution** — bundled `NOTICE` file, fork-aware GUI license screen, and this README. *(in progress)*
+3. **Frontend modernization** — keep plain HTML/JS for now; revisit a Vite + framework rewrite once the rebrand is stable.
+4. **Cargo workspace split** — split into `core`, `elevation`, `world-java`, `world-bedrock`, `cli`, and `gui` crates.
+5. **Pluggable integrations** — make Overpass mirrors, elevation providers, and output formats pluggable; add `.litematic` / `.schem` schematic export and a multiplayer-server bundle output.
+6. **Feature expansion** — plugin API for custom OSM element processors, headless server mode with a REST/WebSocket API, hosted web generator, biome/season variants.
+7. **Funding** — GitHub Sponsors, Open Collective, Polar.sh, optional paid hosted tier. No token deployment.
+8. **CI/CD parity** — Windows/Linux/macOS-universal Tauri builds via GitHub Actions, SBOM generation, `cargo audit` and `cargo deny`, signed releases.
+9. **Docs site** — Astro/Next.js-based replacement for the upstream `arnismc.com`.
 
-[Building realistic Minecraft worlds with Open Data on AWS: How Arnis uses elevation datasets at scale](https://aws.amazon.com/de/blogs/publicsector/building-realistic-minecraft-worlds-with-open-data-on-aws-how-arnis-uses-elevation-datasets-at-scale/)
+## Contributing
 
-[Floodcraft: Game-based Interactive Learning Environment using Minecraft for Flood Mitigation and Preparedness for K-12 Education](https://www.researchgate.net/publication/384644535_Floodcraft_Game-based_Interactive_Learning_Environment_using_Minecraft_for_Flood_Mitigation_and_Preparedness_for_K-12_Education)
+The fork is in flux during the rebrand; contribution guidelines and a `CONTRIBUTING.md` will follow once Step 4 (workspace split) lands. In the meantime, feel free to open issues for bugs you hit on top of upstream Arnis 2.7.0.
 
-[Hackaday: Bringing OpenStreetMap Data into Minecraft](https://hackaday.com/2024/12/30/bringing-openstreetmap-data-into-minecraft/)
+## Acknowledgements
 
-[TomsHardware: Minecraft Tool Lets You Create Scale Replicas of Real-World Locations](https://www.tomshardware.com/video-games/pc-gaming/minecraft-tool-lets-you-create-scale-replicas-of-real-world-locations-arnis-uses-geospatial-data-from-openstreetmap-to-generate-minecraft-maps)
+Atlasmc builds on the work of the upstream [Arnis](https://github.com/louis-e/arnis) project by Louis Erbkamm and its 53+ contributors. The original Arnis project has been recognized in academic and press publications:
 
-[XDA Developers: Hometown Minecraft Map: Arnis](https://www.xda-developers.com/hometown-minecraft-map-arnis/)
+- [Building realistic Minecraft worlds with Open Data on AWS: How Arnis uses elevation datasets at scale](https://aws.amazon.com/de/blogs/publicsector/building-realistic-minecraft-worlds-with-open-data-on-aws-how-arnis-uses-elevation-datasets-at-scale/)
+- [Floodcraft: Game-based Interactive Learning Environment using Minecraft for Flood Mitigation and Preparedness for K-12 Education](https://www.researchgate.net/publication/384644535_Floodcraft_Game-based_Interactive_Learning_Environment_using_Minecraft_for_Flood_Mitigation_and_Preparedness_for_K-12_Education)
+- [Hackaday: Bringing OpenStreetMap Data into Minecraft](https://hackaday.com/2024/12/30/bringing-openstreetmap-data-into-minecraft/)
+- [TomsHardware: Minecraft Tool Lets You Create Scale Replicas of Real-World Locations](https://www.tomshardware.com/video-games/pc-gaming/minecraft-tool-lets-you-create-scale-replicas-of-real-world-locations-arnis-uses-geospatial-data-from-openstreetmap-to-generate-minecraft-maps)
+- [XDA Developers: Hometown Minecraft Map: Arnis](https://www.xda-developers.com/hometown-minecraft-map-arnis/)
 
-Free to use press assets, including screenshots and logos, can be found [here](https://drive.google.com/file/d/1T1IsZSyT8oa6qAO_40hVF5KR8eEVCJjo/view?usp=sharing).
+The original Arnis logo is by [@nxfx21](https://github.com/nxfx21).
 
-## :copyright: License Information
-Copyright (c) 2022-2026 Louis Erbkamm (louis-e)
+## License
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
+Copyright (c) 2022-2026 Louis Erbkamm (louis-e), and the Atlasmc contributors from 2026 onward.
 
-http://www.apache.org/licenses/LICENSE-2.0
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at <http://www.apache.org/licenses/LICENSE-2.0>.
 
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.[^3]
-
-Download Arnis only from the official source https://arnismc.com or https://github.com/louis-e/arnis/. Every other website providing a download and claiming to be affiliated with the project is unofficial and may be malicious.
-
-The logo was made by @nxfx21.
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for attribution and the list of fork modifications.
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 
-
-[^1]: https://en.wikipedia.org/wiki/OpenStreetMap
-
-[^2]: https://en.wikipedia.org/wiki/Arnis,_Germany
-
-[^3]: https://github.com/louis-e/arnis/blob/main/LICENSE
+[^1]: <https://en.wikipedia.org/wiki/OpenStreetMap>

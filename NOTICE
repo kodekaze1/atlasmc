@@ -1,0 +1,86 @@
+Atlasmc
+=======
+
+Atlasmc is a fork of Arnis (https://github.com/louis-e/arnis) by Louis Erbkamm,
+licensed under the Apache License, Version 2.0.
+
+Original copyright notice
+-------------------------
+
+Copyright (c) 2022-2026 Louis Erbkamm (louis-e)
+
+The original Arnis project remains available at
+https://github.com/louis-e/arnis and is licensed under the Apache License,
+Version 2.0 (see LICENSE for the full license text). The original Arnis logo
+is by @nxfx21 (https://github.com/nxfx21).
+
+Modifications by the Atlasmc fork
+---------------------------------
+
+The Atlasmc fork was created on 2026-04-26 from upstream commit 2d0a0aa
+("Merge pull request #980 from louis-e/prepare-v2.7.0").
+
+Significant modifications from upstream Arnis include:
+
+- Renamed the project, Cargo package, compiled binary, Tauri bundle
+  identifier (com.atlasmc.app), and Linux .desktop entry from "arnis" /
+  "Arnis" to "atlasmc" / "Atlasmc". The original Arnis name, logo, and
+  arnismc.com domain remain the property of Louis Erbkamm and are not used
+  for branding by this fork.
+- Removed the upstream telemetry endpoint
+  (https://arnismc.com/telemetry/report_telemetry.php) so this fork cannot
+  transmit any data to upstream infrastructure. The telemetry consent flag
+  remains opt-in and defaults to disabled.
+- Removed the upstream update-check endpoint
+  (https://raw.githubusercontent.com/louis-e/arnis/main/Cargo.toml) so this
+  fork does not poll the upstream repository for new releases.
+- Removed the private Overpass mirror at api.arnismc.com from the request
+  plan so this fork does not consume upstream's bandwidth.
+- Stripped the "Arnis/" identifier and "+https://github.com/louis-e/arnis"
+  URL from the User-Agent strings sent to AWS Terrain Tiles, IGN France,
+  IGN Spain, GSI Japan, and Overture Maps. The fork identifies itself as
+  "Atlasmc/<version>".
+- Renamed generated Minecraft world folders and Bedrock world files from
+  "Arnis World" / "Arnis {area}.mcworld" to "Atlasmc World" /
+  "Atlasmc {area}.mcworld".
+- Replaced display strings across the GUI, the English locale and 17
+  translated locales, the GitHub release workflow name, the bug-report
+  issue template, the OpenStreetMap TagInfo project descriptor, and the
+  bundled datapack and behavior pack manifests so they reference Atlasmc.
+- Removed upstream-specific links from the GUI: the Buy Me a Coffee link
+  for louis-e, the upstream Arnis Discord invite, and the arnismc.com
+  privacy policy URL.
+
+For a precise machine-readable record of modifications, see the git history
+of the Atlasmc repository.
+
+Third-party data sources and libraries
+--------------------------------------
+
+Atlasmc inherits the third-party components used by Arnis. Each component is
+licensed by its respective copyright holders. Both this NOTICE file and the
+in-application "License and Credits" screen credit them.
+
+- bedrock-rs        https://github.com/bedrock-crustaceans/bedrock-rs   Apache-2.0
+- nbtx              https://github.com/bedrock-crustaceans/nbtx         Apache-2.0
+- AWS Terrain Tiles https://registry.opendata.aws/terrain-tiles/        multi-source
+- USGS 3DEP         https://www.usgs.gov/3d-elevation-program           Public Domain
+- IGN France        https://geoservices.ign.fr/                         Licence Ouverte 2.0
+- IGN Espana        https://www.ign.es/                                 CC BY 4.0
+- GSI Japan         https://maps.gsi.go.jp/
+- ESA WorldCover    https://esa-worldcover.org/                         CC-BY 4.0
+- OpenStreetMap     https://www.openstreetmap.org/copyright             ODbL 1.0
+- Overture Maps     https://overturemaps.org/
+
+Trademark notice
+----------------
+
+The Apache License 2.0 grants a copyright license but does not grant any
+rights to use the trade names, trademarks, service marks, or product names of
+the Licensor (Apache-2.0 Section 6). This fork uses its own name, "Atlasmc",
+and does not use the "Arnis" name or logo for branding purposes. References
+to "Arnis" in this fork's documentation are for the limited purpose of
+attribution to the upstream project.
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG
+OR MICROSOFT. "Minecraft" is a trademark of Mojang Synergies AB.
