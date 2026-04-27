@@ -16,6 +16,8 @@ on:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    env:
+      CARGO_TARGET_DIR: target
     steps:
     - name: Checkout code
       uses: actions/checkout@v6
@@ -46,6 +48,8 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
+    env:
+      CARGO_TARGET_DIR: target
     steps:
     - name: Checkout code
       uses: actions/checkout@v6

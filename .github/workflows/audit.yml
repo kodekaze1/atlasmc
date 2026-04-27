@@ -1,0 +1,35 @@
+name: Security audit
+
+# Runs cargo-audit (RustSec advisory database) on every push to main, every
+# PR that touches Cargo.lock or Cargo.toml, and every Sunday so we catch
+# advisories published against pinned versions even when the lockfile
+# hasn't moved.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/audit.yml'
+  pull_request:
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+  schedule:
+    - cron: '0 6 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Run cargo-audit
+      uses: rustsec/audit-check@v2
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}

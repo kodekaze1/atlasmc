@@ -1,8 +1,17 @@
 name: Build and Release Atlasmc
 
+# Tag push (e.g. `git tag v2.7.1 && git push --tags`) triggers a build
+# matrix and creates a GitHub Release with the resulting binaries.
+# Manual triggers via the Releases UI also work — softprops/action-gh-release
+# will reuse the existing release in that case.
 on:
-  release:
-    types: [created]
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -11,22 +20,30 @@ jobs:
         include:
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-            binary_name: arnis.exe
-            asset_name: arnis-windows.exe
+            binary_name: atlasmc.exe
+            asset_name: atlasmc-windows.exe
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
-            binary_name: arnis
-            asset_name: arnis-linux
-          - os: macos-15-intel  # Intel runner for x86_64 builds
+            binary_name: atlasmc
+            asset_name: atlasmc-linux
+          - os: macos-15-intel
             target: x86_64-apple-darwin
-            binary_name: arnis
-            asset_name: arnis-mac-intel
-          - os: macos-latest  # ARM64 runner for ARM64 builds
+            binary_name: atlasmc
+            asset_name: atlasmc-mac-intel
+          - os: macos-latest
             target: aarch64-apple-darwin
-            binary_name: arnis
-            asset_name: arnis-mac-arm64
+            binary_name: atlasmc
+            asset_name: atlasmc-mac-arm64
 
     runs-on: ${{ matrix.os }}
+
+    # The committed .cargo/config.toml pins target-dir to an absolute
+    # Windows path outside the workspace (a OneDrive workaround for the
+    # maintainer's local machine). On CI we override via env var so cargo
+    # writes to ./target like normal — env var takes precedence over
+    # config.toml.
+    env:
+      CARGO_TARGET_DIR: target
 
     steps:
     - name: Checkout code
@@ -37,6 +54,8 @@ jobs:
       with:
         toolchain: stable
         targets: ${{ matrix.target }}
+
+    - uses: Swatinem/rust-cache@v2
 
     - name: Install Linux dependencies
       if: matrix.os == 'ubuntu-latest'
@@ -56,7 +75,10 @@ jobs:
       run: cargo build --release --target ${{ matrix.target }}
 
     - name: Rename binary for release
-      run: mv target/${{ matrix.target }}/release/${{ matrix.binary_name }} target/release/${{ matrix.asset_name }}
+      shell: bash
+      run: |
+        mkdir -p target/release
+        mv target/${{ matrix.target }}/release/${{ matrix.binary_name }} target/release/${{ matrix.asset_name }}
 
     - name: Set executable permission
       if: matrix.os != 'windows-latest'
@@ -66,25 +88,23 @@ jobs:
       if: matrix.os != 'windows-latest'
       run: tar -czf target/release/${{ matrix.asset_name }}.tar.gz -C target/release ${{ matrix.asset_name }}
 
-    - name: Install Windows SDK
-      if: matrix.os == 'windows-latest'
-      run: |
-        choco install windows-sdk-10.1 -y
-        $env:Path += ";C:\Program Files (x86)\Windows Kits\10\bin\x64"
-      shell: powershell
-
     - name: Locate signtool.exe
       if: matrix.os == 'windows-latest'
       id: locate_signtool
+      shell: powershell
       run: |
         $env:ProgramFilesX86 = [System.Environment]::GetFolderPath('ProgramFilesX86')
-        $signtoolPath = Get-ChildItem -Path "$env:ProgramFilesX86\Windows Kits\10\bin" -Recurse -Filter signtool.exe | Where-Object { $_.FullName -match '\\x64\\' } | Select-Object -First 1 -ExpandProperty FullName
-        if (-not $signtoolPath) { throw "signtool.exe not found." }
-        echo "signtool=$signtoolPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-      shell: powershell
-    
+        $signtoolPath = Get-ChildItem -Path "$env:ProgramFilesX86\Windows Kits\10\bin" -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '\\x64\\' } | Select-Object -First 1 -ExpandProperty FullName
+        if (-not $signtoolPath) {
+          Write-Host "signtool.exe not found — skipping signing."
+          echo "signtool=" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+        } else {
+          echo "signtool=$signtoolPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+        }
+
     - name: Self-sign Windows executable
-      if: matrix.os == 'windows-latest'
+      if: matrix.os == 'windows-latest' && env.signtool != ''
+      shell: powershell
       run: |
         $password = ConvertTo-SecureString -String $env:WINDOWS_CERT_PASSWORD -Force -AsPlainText
         $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=Atlasmc' -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddYears(5)
@@ -92,7 +112,6 @@ jobs:
         & $env:signtool sign /f atlasmc-cert.pfx /p $env:WINDOWS_CERT_PASSWORD /t http://timestamp.digicert.com target/release/${{ matrix.asset_name }}
       env:
         WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
-      shell: powershell
 
     - name: Upload artifact
       uses: actions/upload-artifact@v7
@@ -118,20 +137,20 @@ jobs:
 
     - name: Extract Intel and ARM64 binaries
       run: |
-        tar -xzf ./intel/arnis-mac-intel.tar.gz -C ./intel
-        tar -xzf ./arm64/arnis-mac-arm64.tar.gz -C ./arm64
+        tar -xzf ./intel/atlasmc-mac-intel.tar.gz -C ./intel
+        tar -xzf ./arm64/atlasmc-mac-arm64.tar.gz -C ./arm64
 
     - name: Create universal binary
       run: |
-        lipo -create -output arnis-mac-universal ./intel/arnis-mac-intel ./arm64/arnis-mac-arm64
-        chmod +x arnis-mac-universal
-        tar -czf arnis-mac-universal.tar.gz arnis-mac-universal
+        lipo -create -output atlasmc-mac-universal ./intel/atlasmc-mac-intel ./arm64/atlasmc-mac-arm64
+        chmod +x atlasmc-mac-universal
+        tar -czf atlasmc-mac-universal.tar.gz atlasmc-mac-universal
 
     - name: Upload universal binary
       uses: actions/upload-artifact@v7
       with:
         name: macos-universal-build
-        path: arnis-mac-universal.tar.gz
+        path: atlasmc-mac-universal.tar.gz
 
   release:
     needs: [build, create-universal-macos]
@@ -158,12 +177,12 @@ jobs:
         name: macos-universal-build
         path: ./builds/macos
 
-    - name: Create GitHub Release
+    - name: Create or update GitHub Release
       uses: softprops/action-gh-release@v2
       with:
         files: |
-          builds/windows/arnis-windows.exe
-          builds/linux/arnis-linux.tar.gz
-          builds/macos/arnis-mac-universal.tar.gz
-      env:
-        GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          builds/windows/atlasmc-windows.exe
+          builds/linux/atlasmc-linux.tar.gz
+          builds/macos/atlasmc-mac-universal.tar.gz
+        generate_release_notes: true
+        fail_on_unmatched_files: true
