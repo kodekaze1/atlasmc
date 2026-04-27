@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Arnis",
+  "productName": "Atlasmc",
   "version": "2.7.0",
-  "identifier": "com.louisdev.arnis",
+  "identifier": "com.atlasmc.app",
   "build": {
     "frontendDist": "src/gui"
   },
@@ -10,7 +10,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Arnis",
+        "title": "Atlasmc",
         "width": 1000,
         "height": 650,
         "minWidth": 1000,

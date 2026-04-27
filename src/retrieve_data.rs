@@ -33,11 +33,7 @@ fn download_with_reqwest(
 ) -> Result<String, Box<dyn std::error::Error>> {
     let client: Client = ClientBuilder::new()
         .timeout(Duration::from_secs(timeout_secs))
-        .user_agent(concat!(
-            "Arnis/",
-            env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/louis-e/arnis)"
-        ))
+        .user_agent(concat!("Atlasmc/", env!("CARGO_PKG_VERSION")))
         .build()?;
 
     let response: Result<reqwest::blocking::Response, reqwest::Error> =
@@ -131,8 +127,9 @@ pub fn fetch_data_from_overpass(
     println!("{} Fetching data...", "[1/7]".bold());
     emit_gui_progress_update(1.0, "Fetching data...");
 
-    // List of Overpass API servers
-    let arnis_api_server = "https://api.arnismc.com/overpass/api/interpreter";
+    // List of Overpass API servers.
+    // Atlasmc fork: removed the upstream-only api.arnismc.com mirror so this
+    // fork doesn't hit louis-e's private infrastructure.
     let api_servers: Vec<&str> = vec![
         "https://overpass-api.de/api/interpreter",
         "https://lz4.overpass-api.de/api/interpreter",
@@ -213,8 +210,6 @@ pub fn fetch_data_from_overpass(
             request_plan.push((probe_server, ServerKind::Primary));
             probed_server = Some(probe_server);
         }
-
-        request_plan.push((arnis_api_server, ServerKind::Primary));
 
         let mut shuffled_primary_servers = api_servers.clone();
         shuffled_primary_servers.shuffle(&mut rng);
@@ -351,11 +346,7 @@ pub fn fetch_data_from_overpass(
 pub fn fetch_area_name(lat: f64, lon: f64) -> Result<Option<String>, Box<dyn std::error::Error>> {
     let client = Client::builder()
         .timeout(Duration::from_secs(20))
-        .user_agent(concat!(
-            "Arnis/",
-            env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/louis-e/arnis)"
-        ))
+        .user_agent(concat!("Atlasmc/", env!("CARGO_PKG_VERSION")))
         .build()?;
 
     let url = format!("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat={lat}&lon={lon}&addressdetails=1");

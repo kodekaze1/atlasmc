@@ -1,4 +1,4 @@
-name: Build and Release Arnis
+name: Build and Release Atlasmc
 
 on:
   release:
@@ -87,9 +87,9 @@ jobs:
       if: matrix.os == 'windows-latest'
       run: |
         $password = ConvertTo-SecureString -String $env:WINDOWS_CERT_PASSWORD -Force -AsPlainText
-        $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=Arnis' -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddYears(5)
-        Export-PfxCertificate -Cert $cert -FilePath arnis-cert.pfx -Password $password
-        & $env:signtool sign /f arnis-cert.pfx /p $env:WINDOWS_CERT_PASSWORD /t http://timestamp.digicert.com target/release/${{ matrix.asset_name }}
+        $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=Atlasmc' -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddYears(5)
+        Export-PfxCertificate -Cert $cert -FilePath atlasmc-cert.pfx -Password $password
+        & $env:signtool sign /f atlasmc-cert.pfx /p $env:WINDOWS_CERT_PASSWORD /t http://timestamp.digicert.com target/release/${{ matrix.asset_name }}
       env:
         WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
       shell: powershell

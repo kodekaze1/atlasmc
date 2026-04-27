@@ -61,9 +61,8 @@ impl ElevationProvider for AwsTerrain {
 
         let client = reqwest::blocking::Client::builder()
             .user_agent(concat!(
-                "Arnis/",
+                "Atlasmc/",
                 env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/louis-e/arnis)"
             ))
             .build()?;
 

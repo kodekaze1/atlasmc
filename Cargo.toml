@@ -1,10 +1,8 @@
 [package]
-name = "arnis"
+name = "atlasmc"
 version = "2.7.0"
 edition = "2021"
-description = "Arnis - Generate real life cities in Minecraft"
-homepage = "https://github.com/louis-e/arnis"
-repository = "https://github.com/louis-e/arnis"
+description = "Atlasmc - Generate real-world locations in Minecraft (fork of Arnis by louis-e)"
 license = "Apache-2.0"
 readme = "README.md"
 

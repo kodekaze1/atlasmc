@@ -5,19 +5,16 @@ use semver::Version;
 use std::error::Error;
 use std::time::Duration;
 
-/// URL to the remote Cargo.toml file to check for the latest version
-const REMOTE_CARGO_TOML_URL: &str =
-    "https://raw.githubusercontent.com/louis-e/arnis/main/Cargo.toml";
+/// URL to the remote Cargo.toml file to check for the latest version.
+/// Atlasmc fork: empty until our own repo exists. The check below treats
+/// request failures as "no update available", so an empty URL is safe.
+const REMOTE_CARGO_TOML_URL: &str = "";
 
 /// Fetches the latest version from the remote Cargo.toml file and compares it with the local version.
 /// Returns `true` if a newer version is available, `false` otherwise.
 pub fn check_for_updates() -> Result<bool, Box<dyn Error>> {
     let client: Client = Client::builder()
-        .user_agent(concat!(
-            "Arnis/",
-            env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/louis-e/arnis)"
-        ))
+        .user_agent(concat!("Atlasmc/", env!("CARGO_PKG_VERSION")))
         .connect_timeout(Duration::from_secs(5))
         .timeout(Duration::from_secs(10))
         .build()?;

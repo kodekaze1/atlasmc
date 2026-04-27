@@ -416,9 +416,8 @@ pub(super) fn fetch_fixed_tile_grid<P: FixedTileProvider>(
     // of tiles from the same host.
     let client = reqwest::blocking::Client::builder()
         .user_agent(concat!(
-            "Arnis/",
+            "Atlasmc/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/louis-e/arnis)"
         ))
         .timeout(std::time::Duration::from_secs(180))
         .build()

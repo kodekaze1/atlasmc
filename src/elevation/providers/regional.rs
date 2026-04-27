@@ -67,9 +67,8 @@ impl ElevationProvider for JapanGsi {
         // Build a shared HTTP client for all tile downloads
         let client = reqwest::blocking::Client::builder()
             .user_agent(concat!(
-                "Arnis/",
+                "Atlasmc/",
                 env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/louis-e/arnis)"
             ))
             .timeout(std::time::Duration::from_secs(120))
             .build()?;
@@ -231,9 +230,8 @@ pub(super) fn fetch_or_cache(
             // client since it fetches 256 px PNGs.
             owned_client = reqwest::blocking::Client::builder()
                 .user_agent(concat!(
-                    "Arnis/",
+                    "Atlasmc/",
                     env!("CARGO_PKG_VERSION"),
-                    " (+https://github.com/louis-e/arnis)"
                 ))
                 .timeout(std::time::Duration::from_secs(180))
                 .build()?;

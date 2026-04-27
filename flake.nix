@@ -12,9 +12,9 @@
         toml = lib.importTOML ./Cargo.toml;
       in
       {
-        default = self.packages.${system}.arnis;
-        arnis = pkgs.rustPlatform.buildRustPackage {
-          pname = "arnis";
+        default = self.packages.${system}.atlasmc;
+        atlasmc = pkgs.rustPlatform.buildRustPackage {
+          pname = "atlasmc";
           version = toml.package.version;
 
           src = ./.;
@@ -49,15 +49,15 @@
             homepage = toml.package.homepage;
             license = lib.licenses.asl20;
             maintainers = [ ];
-            mainProgram = "arnis";
+            mainProgram = "atlasmc";
           };
         };
       });
     apps = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (system: {
-      default = self.apps.${system}.arnis;
-      arnis = {
+      default = self.apps.${system}.atlasmc;
+      atlasmc = {
         type = "app";
-        program = "${self.packages.${system}.arnis}/bin/arnis";
+        program = "${self.packages.${system}.atlasmc}/bin/atlasmc";
       };
     });
   };

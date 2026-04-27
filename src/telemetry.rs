@@ -4,8 +4,11 @@ use serde::Serialize;
 use std::panic::{self, AssertUnwindSafe};
 use std::sync::atomic::{AtomicBool, Ordering};
 
-/// Telemetry endpoint URL
-const TELEMETRY_URL: &str = "https://arnismc.com/telemetry/report_telemetry.php";
+/// Telemetry endpoint URL.
+/// Atlasmc fork: empty by default so no data is ever sent to upstream Arnis's
+/// arnismc.com endpoint. Replace with your own endpoint if you want telemetry,
+/// and remember the consent flag is opt-in (default false) regardless.
+const TELEMETRY_URL: &str = "";
 
 /// Global flag to store user's telemetry consent
 static TELEMETRY_CONSENT: AtomicBool = AtomicBool::new(false);
