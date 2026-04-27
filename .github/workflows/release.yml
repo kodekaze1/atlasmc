@@ -88,30 +88,12 @@ jobs:
       if: matrix.os != 'windows-latest'
       run: tar -czf target/release/${{ matrix.asset_name }}.tar.gz -C target/release ${{ matrix.asset_name }}
 
-    - name: Locate signtool.exe
-      if: matrix.os == 'windows-latest'
-      id: locate_signtool
-      shell: powershell
-      run: |
-        $env:ProgramFilesX86 = [System.Environment]::GetFolderPath('ProgramFilesX86')
-        $signtoolPath = Get-ChildItem -Path "$env:ProgramFilesX86\Windows Kits\10\bin" -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '\\x64\\' } | Select-Object -First 1 -ExpandProperty FullName
-        if (-not $signtoolPath) {
-          Write-Host "signtool.exe not found — skipping signing."
-          echo "signtool=" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-        } else {
-          echo "signtool=$signtoolPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-        }
-
-    - name: Self-sign Windows executable
-      if: matrix.os == 'windows-latest' && env.signtool != ''
-      shell: powershell
-      run: |
-        $password = ConvertTo-SecureString -String $env:WINDOWS_CERT_PASSWORD -Force -AsPlainText
-        $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=Atlasmc' -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddYears(5)
-        Export-PfxCertificate -Cert $cert -FilePath atlasmc-cert.pfx -Password $password
-        & $env:signtool sign /f atlasmc-cert.pfx /p $env:WINDOWS_CERT_PASSWORD /t http://timestamp.digicert.com target/release/${{ matrix.asset_name }}
-      env:
-        WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+    # Windows binaries are unsigned. Self-signing was removed because
+    # Microsoft Defender flags self-signed binaries the same way it flags
+    # unsigned ones, so it adds complexity without helping users. Real
+    # code signing (DigiCert / Sectigo certificate) can be wired in here
+    # later by adding a step that imports the cert from
+    # secrets.WINDOWS_CERT_BASE64 and runs signtool.
 
     - name: Upload artifact
       uses: actions/upload-artifact@v7
