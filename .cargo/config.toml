@@ -1,0 +1,14 @@
+# Atlasmc-local Cargo overrides.
+#
+# OneDrive corrupts the default in-tree `target/` mid-build because it locks
+# files while autocfg is probing rustc — manifests as
+# "output path is not a writable directory". Redirect target-dir outside
+# OneDrive so cargo check/build/run work without setting CARGO_TARGET_DIR
+# every session.
+#
+# Path is absolute and tied to this machine. Adjust or remove this file if
+# you clone the repo elsewhere; falling back to the default in-tree `target/`
+# is fine on machines that don't sync to OneDrive.
+
+[build]
+target-dir = "C:/Users/kenx0/.cargo/target/atlasmc"
