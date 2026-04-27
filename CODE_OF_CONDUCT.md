@@ -59,8 +59,10 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-info@louisdev.de.
+reported privately to the Atlasmc maintainer at kodekaze1@gmail.com or via a
+GitHub Security Advisory at https://github.com/kodekaze1/atlasmc/security/advisories/new
+(yes, the security-advisory channel is appropriate for conduct reports —
+it gives the same private reporting channel and audit trail).
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the
