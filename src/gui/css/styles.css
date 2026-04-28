@@ -1,20 +1,47 @@
 :root {
-  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
+  /* Brand tokens — match the marketing site at atlasmc-web.vercel.app
+     so the desktop app and the website read as one product. */
+  --atlas-bg: oklch(0.16 0.005 240);
+  --atlas-bg-elev: oklch(0.21 0.008 240);
+  --atlas-bg-elev-2: oklch(0.25 0.008 240);
+  --atlas-border: oklch(0.32 0.01 240);
+  --atlas-border-soft: color-mix(in oklch, var(--atlas-border) 50%, transparent);
+  --atlas-accent: oklch(0.74 0.18 145);
+  --atlas-accent-bright: oklch(0.82 0.21 145);
+  --atlas-accent-soft: color-mix(in oklch, var(--atlas-accent) 22%, transparent);
+  --atlas-text: oklch(0.97 0.005 240);
+  --atlas-text-muted: oklch(0.78 0.005 240);
+  --atlas-text-dim: oklch(0.62 0.005 240);
+  --atlas-danger: oklch(0.65 0.21 25);
+  --atlas-success: oklch(0.74 0.18 145);
+
+  /* Legacy aliases. JS / inline styles still reference these names. */
+  --primary-accent: var(--atlas-accent);
+  --primary-accent-dark: var(--atlas-accent-bright);
+  --primary-accent-light: var(--atlas-accent-soft);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  font-family: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
   font-weight: 400;
-  color: #0f0f0f;
-  background-color: #f6f6f6;
+  color: var(--atlas-text);
+  background-color: var(--atlas-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
-  
-  /* CSS Variables for consistent theming */
-  --primary-accent: #fecc44;
-  --primary-accent-dark: #e6b73d;
-  --primary-accent-light: #fff2cc;
+  color-scheme: dark;
 }
 
 html, body {
@@ -22,35 +49,38 @@ html, body {
   padding: 0;
   height: 100%;
   overflow: hidden;
+  background-color: var(--atlas-bg);
 }
 
 p {
-  color: #ececec;
+  color: var(--atlas-text-muted);
+}
+
+a {
+  font-weight: 500;
+  color: var(--atlas-accent-bright);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+a:hover {
+  color: var(--atlas-text);
 }
 
 .container {
   margin: 0;
-  padding-top: 1vh;
-  padding-bottom: 0.5vh;
+  padding: 14px 20px 8px;
   display: flex;
   flex-direction: column;
   text-align: center;
   height: 100vh;
   box-sizing: border-box;
+  gap: 4px;
 }
 
-.logo {
-  height: 5em;
-  padding-top: 0.3em;
-  padding-bottom: 0.3em;
-  transition: 0.75s;
-  max-width: 950px;
-  max-height: 600px;
-}
-
-.logo.arnis:hover {
-  filter: drop-shadow(0 0 0.8em rgba(179, 179, 179, 0.5));
-}
+/* ============================================================
+   Logo / wordmark
+   ============================================================ */
 
 .row {
   display: flex;
@@ -58,32 +88,63 @@ p {
   flex-shrink: 0;
 }
 
-a {
-  font-weight: 500;
-  color: var(--primary-accent);
-  text-decoration: inherit;
-  transition: color 0.3s ease;
+.logo-pixel-wordmark {
+  display: inline-block;
+  font-family: 'Pixelify Sans', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--atlas-text);
+  padding: 6px 4px;
+  text-shadow:
+    0 1px 0 #0d1311,
+    0 2px 0 #0a0f0d,
+    0 3px 0 #060908,
+    0 5px 12px rgba(0, 0, 0, 0.55);
+  user-select: none;
 }
 
-a:hover {
-  color: var(--primary-accent-dark);
+#atlasmc-logo-link {
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.6) rotate(-6deg);
+  animation: logoZoomIn 1.0s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
+
+#atlasmc-logo-link:hover .logo-pixel-wordmark {
+  color: var(--atlas-accent-bright);
+  transition: color 0.25s var(--ease);
+}
+
+@keyframes logoZoomIn {
+  0%   { opacity: 0; transform: scale(0.6) rotate(-6deg); }
+  60%  { opacity: 0.85; transform: scale(1.05) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* ============================================================
+   Layout: map box + controls box
+   ============================================================ */
 
 .flex-container {
   display: flex;
-  gap: 15px;
+  gap: 16px;
   justify-content: center;
   align-items: stretch;
-  margin-top: 5px;
+  margin-top: 6px;
   min-height: 420px;
   flex: 1;
 }
 
 .section {
-  background: #575757;
+  background: var(--atlas-bg-elev);
+  border: 1px solid var(--atlas-border-soft);
   padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .map-box,
@@ -97,15 +158,17 @@ a:hover {
   min-height: 420px;
   padding: 0;
   overflow: hidden;
-  background: #575757;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: var(--atlas-bg-elev);
+  border: 1px solid var(--atlas-border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .controls-box {
   width: 32%;
   background: transparent;
   padding: 0;
+  border: none;
   border-radius: 0;
   box-shadow: none;
 }
@@ -127,13 +190,14 @@ a:hover {
 }
 
 .bbox-selection-text {
-  font-size: 0.9em;
-  color: #ffffff;
+  font-size: 0.875em;
+  color: var(--atlas-text);
   display: block;
-  font-weight: bold;
+  font-weight: 500;
   min-height: 2.5em;
-  line-height: 1.25em;
-  margin-top: 8px;
+  line-height: 1.3;
+  margin-top: 10px;
+  letter-spacing: 0.01em;
 }
 
 .secret-parrot {
@@ -143,31 +207,32 @@ a:hover {
 }
 
 .progress-info-text {
-  font-size: 0.9em;
-  color: #ececec;
+  font-size: 0.875em;
+  color: var(--atlas-text-muted);
   display: block;
-  font-weight: bold;
+  font-weight: 500;
   min-height: 1.5em;
-  line-height: 1.25em;
-  margin-bottom: 5px;
+  line-height: 1.3;
+  margin-bottom: 6px;
 }
 
 .world-name-label {
-  font-size: 0.8em;
-  color: #fecc44;
+  font-size: 0.78em;
+  color: var(--atlas-accent-bright);
   display: block;
   line-height: 1;
   min-height: 1em;
-  margin-top: 3px;
+  margin-top: 4px;
   margin-bottom: -3px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  letter-spacing: 0.01em;
 }
 
 .map-container {
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   flex-grow: 1;
   width: 100%;
   height: 100%;
@@ -175,775 +240,58 @@ a:hover {
 
 .section h2 {
   margin-top: 0;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-p {
-  color: #d6d6d6;
-}
+/* ============================================================
+   Buttons
+   ============================================================ */
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--atlas-border);
+  padding: 0.6em 1.1em;
+  font-size: 0.95em;
   font-weight: 500;
-  color: #0f0f0f;
-  background-color: #ffffff;
+  font-family: inherit;
+  color: var(--atlas-text);
+  background-color: var(--atlas-bg-elev-2);
   cursor: pointer;
-  transition: border-color 0.25s;
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+  transition: all 0.18s var(--ease);
   margin-top: 10px;
   width: auto;
 }
 
 button:hover {
-  border-color: #656565;
+  border-color: var(--atlas-accent);
+  color: var(--atlas-accent-bright);
 }
 
-#selected-directory {
-  font-size: 1em;
-  margin-top: 6px;
+button:active {
+  transform: translateY(1px);
 }
 
-.progress-section {
-  margin-top: auto;
-}
-
-.progress-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.progress-bar-container {
-  flex: 1;
-  height: 20px;
-  background-color: #e0e0e0;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-#progress-detail {
-  min-width: 40px;
-  text-align: right;
-  font-size: 0.9em;
-  color: #fff;
-}
-
-.progress-bar {
-  height: 100%;
-  width: 0%;
-  background-color: #4caf50;
-  transition: width 0.4s;
-}
-
-.footer {
-  margin-top: 8px;
-  padding-bottom: 6px;
-  text-align: center;
-  font-size: 0.9em;
-  flex-shrink: 0;
-}
-
-.footer-link {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.footer-link:hover {
-  color: #b3b3b3;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color: #f6f6f6;
-    background-color: #333333;
-  }
-
-  p {
-    color: #ececec;
-  }
-
-  input,
-  button {
-    color: #ffffff;
-    background-color: #0f0f0f98;
-    border-style: inherit;
-  }
-  button:active {
-    background-color: #0f0f0f69;
-  }
+button:focus-visible {
+  outline: 2px solid var(--atlas-accent);
+  outline-offset: 2px;
 }
 
 .controls-box button {
   width: 100%;
 }
 
-/* Connected Button Block */
+/* Connected button block (Start | Settings + Java | Bedrock) */
 .button-block {
   display: flex;
   flex-direction: column;
   width: 100%;
   gap: 0;
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
-  border-radius: 8px;
-}
-
-
-.format-toggle-btn {
-  flex: 1;
-  padding: 12px 8px;
-  font-size: 0.9em;
-  font-weight: 500;
-  border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  cursor: pointer;
-  transition: all 0.25s ease;
-  margin-top: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background-clip: padding-box;
-}
-
-.format-toggle-btn:first-child {
-  border-radius: 0 0 0 8px;
-}
-
-.format-toggle-btn:last-child {
-  border-radius: 0 0 8px 0;
-  border-left: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.format-toggle-btn:not(.format-active) {
-  background-color: #3A3A3A;
-  color: #ffffff;
-}
-
-.format-toggle-btn:not(.format-active):hover {
-  background-color: #4A4A4A;
-  color: #ffffff;
-}
-
-.format-toggle-btn.format-active {
-  background-color: var(--primary-accent);
-  color: #0f0f0f;
-  font-weight: 600;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.format-toggle-btn.format-active:hover {
-  background-color: var(--primary-accent-dark);
-}
-
-/* Customization Settings */
-.modal {
-  position: fixed;
-  z-index: 20001;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(0, 0, 0, 0.4);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.modal-content {
-  background-color: #717171;
-  padding: 20px;
-  border: 1px solid #797979;
-  border-radius: 10px;
-  width: 400px;
-  max-height: calc(90vh - 40px);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.settings-scrollable {
-  flex: 1;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding-right: 8px;
-  position: relative;
-}
-
-
-/* Custom scrollbar for settings */
-.settings-scrollable::-webkit-scrollbar {
-  width: 8px;
-}
-
-.settings-scrollable::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  margin-top: 8px;
-}
-
-.settings-scrollable::-webkit-scrollbar-thumb {
-  background-color: rgba(254, 204, 68, 0.5);
-  border-radius: 10px;
-}
-
-.settings-scrollable::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(254, 204, 68, 0.7);
-}
-
-/* License modal scrollable area */
-.license-scrollable {
-  flex: 1;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding-right: 8px;
-  margin-top: 10px;
-}
-
-.license-scrollable::-webkit-scrollbar {
-  width: 10px;
-}
-
-.license-scrollable::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-}
-
-.license-scrollable::-webkit-scrollbar-thumb {
-  background-color: rgba(254, 204, 68, 0.5);
-  border-radius: 10px;
-}
-
-.license-scrollable::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(254, 204, 68, 0.7);
-}
-
-.close-button {
-  color: #e9e9e9;
-  font-size: 28px;
-  font-weight: bold;
-  cursor: pointer;
-  line-height: 1;
-}
-
-.close-button:hover {
-  color: #ffffff;
-}
-
-.settings-header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-shrink: 0;
-  position: relative;
-}
-
-.settings-header h2 {
-  margin: 0;
-}
-
-.settings-header .close-button {
-  position: absolute;
-  right: 0;
-  top: 0;
-}
-
-.settings-footer {
-  flex-shrink: 0;
-}
-
-/* Modal actions/buttons */
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.btn-primary {
-  background-color: var(--primary-accent);
-  color: #1a1a1a;
-}
-
-.btn-primary:hover {
-  background-color: var(--primary-accent-dark);
-}
-
-.btn-secondary {
-  background-color: #e0e0e0;
-}
-
-@media (prefers-color-scheme: dark) {
-  .btn-secondary {
-    background-color: #3a3a3a;
-    color: #ffffff;
-  }
-}
-
-#terrain-toggle {
-  accent-color: #fecc44;
-}
-
-.terrain-toggle-container, .scale-slider-container {
-  margin: 15px 0;
-}
-
-#fillground-toggle {
-  accent-color: #fecc44;
-}
-
-.fillground-toggle-container, .scale-slider-container {
-  margin: 15px 0;
-}
-
-#interior-toggle {
-  accent-color: #fecc44;
-}
-
-.interior-toggle-container, .scale-slider-container {
-  margin: 15px 0;
-}
-
-#roof-toggle {
-  accent-color: #fecc44;
-}
-
-.roof-toggle-container, .scale-slider-container {
-  margin: 15px 0;
-}
-
-#land-cover-toggle {
-  accent-color: #fecc44;
-}
-
-#disable-height-limit-toggle {
-  accent-color: #fecc44;
-}
-
-#telemetry-toggle {
-  accent-color: #fecc44;
-}
-
-.scale-slider-container label {
-  display: block;
-  margin-bottom: 5px;
-}
-
-#scale-value-slider {
-  accent-color: #fecc44;
-}
-
-#slider-value {
-  margin-left: 10px;
-  font-weight: bold;
-}
-
-.bbox-input-container {
-  margin-bottom: 20px;
-}
-
-.bbox-input-container label {
-  display: block;
-  margin-bottom: 5px;
-}
-
-#bbox-coords {
-  width: 100%;
-  padding: 5px;
-  border: 1px solid #fecc44;
-  border-radius: 4px;
-  font-size: 14px;
-}
-
-#bbox-coords:focus {
-  outline: none;
-  border-color: #fecc44;
-  box-shadow: 0 0 5px #fecc44;
-}
-
-#save-path {
-  width: 100%;
-  padding: 5px;
-  border: 1px solid #fecc44;
-  border-radius: 4px;
-  font-size: 14px;
-}
-
-#save-path:focus {
-  outline: none;
-  border-color: #fecc44;
-  box-shadow: 0 0 5px #fecc44;
-}
-
-/* Settings Modal Layout */
-.settings-section-header {
-  font-size: 0.7em;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: #c0c0c0;
-  margin-top: 10px;
-  margin-bottom: 4px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  text-align: left;
-}
-
-.settings-section-header:first-of-type {
-  margin-top: 0;
-}
-
-.settings-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-.settings-row label {
-  text-align: left;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* Tooltip icon (question mark in circle) */
-.tooltip-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background-color: rgba(254, 204, 68, 0.3);
-  color: #fecc44;
-  font-size: 11px;
-  font-weight: bold;
-  cursor: help;
-  position: relative;
-  flex-shrink: 0;
-}
-
-.tooltip-icon:hover {
-  background-color: rgba(254, 204, 68, 0.5);
-}
-
-/* Arnis-styled tooltip box.
-   The tooltip element is a single `<div class="global-tooltip">`
-   appended to `<body>` by `initTooltips()` in main.js, NOT a
-   `::after` on each icon. That lets it escape the
-   `.settings-scrollable` container's overflow clip, so tooltips on
-   icons near the panel's top or right edge extend past the panel
-   rather than being cut off. JS positions the box via
-   `getBoundingClientRect` on hover and flips it above/below the
-   icon based on available viewport space. */
-.global-tooltip {
-  position: fixed;
-  top: 0;
-  left: 0;
-  max-width: 240px;
-  padding: 6px 14px;
-  background-color: #2a2a2a;
-  color: #fecc44;
-  border: 1px solid #fecc44;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: normal;
-  line-height: 1.35;
-  white-space: normal;
-  overflow-wrap: break-word;
-  word-break: break-word;
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.15s ease, visibility 0.15s ease;
-  /* Must exceed `.modal`'s z-index (20001). The tooltip element is a
-     body-level sibling of the settings modal, so without this the
-     modal overlay paints on top and the tooltip stays invisible even
-     though it's correctly positioned. */
-  z-index: 30000;
-  pointer-events: none;
-}
-
-.global-tooltip.is-visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* Arrow. Positioned via JS (`left` per icon center), flipped to the
-   opposite edge when the tooltip opens below the icon. */
-.global-tooltip-arrow {
-  position: absolute;
-  width: 0;
-  height: 0;
-  border: 6px solid transparent;
-  /* Default: arrow on the bottom edge, pointing down toward an icon
-     that sits below the tooltip. */
-  bottom: -12px;
-  border-top-color: #fecc44;
-  transform: translateX(-50%);
-}
-
-.global-tooltip.flipped .global-tooltip-arrow {
-  /* When flipped below the icon, arrow points up at the icon from the
-     top edge of the tooltip. */
-  bottom: auto;
-  top: -12px;
-  border-top-color: transparent;
-  border-bottom-color: #fecc44;
-}
-
-.global-tooltip-body {
-  position: relative;
-}
-
-.settings-control {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.settings-control input[type="range"] {
-  width: 60%;
-}
-
-.settings-control input[type="text"],
-.settings-control input[type="number"] {
-  width: 100%;
-  max-width: 180px;
-  padding: 5px;
-  border-radius: 4px;
-  border: 1px solid #fecc44;
-}
-
-/* Save Path Setting */
-.save-path-control {
-  gap: 0;
-}
-
-/* Rotation Angle Control */
-.rotation-control {
-  gap: 4px;
-}
-
-.rotation-control input[type="number"] {
-  width: 60px !important;
-  max-width: 60px !important;
-  text-align: center;
-  font-weight: bold;
-}
-
-.rotation-unit {
-  font-weight: bold;
-  color: #ececec;
-  font-size: 0.95em;
-}
-
-.save-path-input {
-  max-width: 200px !important;
-  font-size: 0.85em;
-  border-top-right-radius: 0 !important;
-  border-bottom-right-radius: 0 !important;
-  border-right: none !important;
-}
-
-.save-path-browse {
-  background: none;
-  border: 1px solid #fecc44;
-  border-radius: 0 4px 4px 0;
-  padding: 0 6px;
-  margin-top: 0;
-  box-shadow: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  align-self: stretch;
-  justify-content: center;
-  transition: background 0.2s ease;
-}
-
-.save-path-browse:hover {
-  background: rgba(254, 204, 68, 0.15);
-}
-
-.save-path-browse svg {
-  width: 14px;
-  height: 14px;
-  fill: #fecc44;
-}
-
-/* Clear-cache button: compact golden-outline button that sits in the
-   settings row's standard right-aligned `.settings-control` slot, no
-   extra wrapper element. Success/error feedback is expressed by a
-   brief class-driven background flash rather than a separate status
-   label — keeps the row visually consistent with the checkbox and
-   slider rows next to it. */
-.clear-cache-button {
-  background: none;
-  border: 1px solid #fecc44;
-  border-radius: 4px;
-  color: #fecc44;
-  padding: 2px 14px;
-  margin: 0;
-  box-shadow: none;
-  cursor: pointer;
-  font-size: 0.85em;
-  /* Include `color` in the transition so the success flash fades both
-     the background and foreground back to default together, instead of
-     one property snapping. */
-  transition: background 0.4s ease, color 0.4s ease,
-              border-color 0.4s ease, opacity 0.2s ease;
-}
-
-.clear-cache-button:hover:not(:disabled):not(.is-success):not(.is-error) {
-  background: rgba(254, 204, 68, 0.15);
-}
-
-.clear-cache-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-/* Green flash on success — background + text reinforce the confirmation
-   without touching layout. The button stays the same size so the row
-   doesn't reflow between idle / confirming states. */
-.clear-cache-button.is-success {
-  background: rgba(76, 175, 80, 0.85);
-  color: #ffffff;
-  border-color: #4caf50;
-}
-
-.clear-cache-button.is-error {
-  background: rgba(207, 102, 121, 0.85);
-  color: #ffffff;
-  border-color: #cf6679;
-}
-
-.license-button-row {
-  justify-content: center;
-  margin-top: 5px;
-}
-
-.license-button {
-  width: 80% !important;
-}
-
-/* Buy Me a Coffee and Discord styling */
-.buymeacoffee-row {
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  margin-top: 10px;
-  margin-bottom: -10px;
-}
-
-.buymeacoffee-link,
-.discord-link {
-  display: inline-block;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.buymeacoffee-link:hover,
-.discord-link:hover {
-  transform: scale(1.05);
-  opacity: 0.8;
-}
-
-.buymeacoffee-logo,
-.discord-logo {
-  height: 35px;
-  width: auto;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-/* Generation mode dropdown styling */
-.generation-mode-dropdown {
-  width: 100%;
-  max-width: 180px;
-  padding: 3px 8px;
-  border-radius: 4px;
-  border: 1px solid #fecc44;
-  background-color: #ffffff;
-  color: #0f0f0f;
-  appearance: menulist;
-  cursor: pointer;
-  font-size: 15px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-
-.generation-mode-dropdown option {
-  padding: 5px;
-  font-size: 15px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .generation-mode-dropdown {
-    background-color: #0f0f0f98;
-    color: #ffffff;
-    border: 1px solid #fecc44;
-  }
-}
-
-/* Language dropdown styling */
-.language-dropdown {
-  width: 100%;
-  max-width: 180px;
-  padding: 3px 8px;
-  border-radius: 4px;
-  border: 1px solid #fecc44;
-  background-color: #ffffff;
-  color: #0f0f0f;
-  appearance: menulist;
-  cursor: pointer;
-  font-size: 15px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-
-.language-dropdown option {
-  padding: 5px;
-  font-size: 15px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .language-dropdown {
-    background-color: #0f0f0f98;
-    color: #ffffff;
-    border: 1px solid #fecc44;
-  }
-}
-
-/* Theme dropdown styling */
-.theme-dropdown {
-  width: 100%;
-  max-width: 180px;
-  padding: 3px 8px;
-  border-radius: 4px;
-  border: 1px solid #fecc44;
-  background-color: #ffffff;
-  color: #0f0f0f;
-  appearance: menulist;
-  cursor: pointer;
-  font-size: 15px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-
-.theme-dropdown option {
-  padding: 5px;
-  font-size: 15px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .theme-dropdown {
-    background-color: #0f0f0f98;
-    color: #ffffff;
-    border: 1px solid #fecc44;
-  }
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--atlas-border-soft);
 }
 
 .button-block-row {
@@ -958,17 +306,21 @@ button:hover {
   flex: 1;
   padding: 14px 20px;
   border: none;
-  border-radius: 8px 0 0 0;
-  font-size: 16px;
-  font-weight: 500;
+  border-radius: 0;
+  font-size: 0.95em;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s;
+  background-color: var(--atlas-accent);
+  color: #0a1410;
+  transition: background-color 0.2s var(--ease);
   margin-top: 0;
   box-shadow: none;
+  letter-spacing: 0.01em;
 }
 
 .start-button:hover {
-  background-color: #4caf50;
+  background-color: var(--atlas-accent-bright);
+  color: #0a1410;
 }
 
 .settings-button {
@@ -976,47 +328,659 @@ button:hover {
   min-width: 44px;
   height: auto;
   align-self: stretch;
-  border-radius: 0 8px 0 0;
+  border: none;
+  border-left: 1px solid color-mix(in oklch, #000 30%, transparent);
+  border-radius: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  transition: background-color 0.3s, border-color 0.3s;
+  transition: background-color 0.2s var(--ease);
   margin-top: 0;
   box-shadow: none;
   flex-shrink: 0;
-  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: var(--atlas-bg-elev-2);
+}
+
+.settings-button:hover {
+  background-color: var(--atlas-bg-elev);
+  border-color: color-mix(in oklch, #000 30%, transparent);
 }
 
 .settings-button svg {
-  stroke: white;
-  width: 22px;
-  height: 22px;
-  min-width: 22px;
-  min-height: 22px;
+  stroke: var(--atlas-text);
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
 }
 
-/* Logo Animation */
-#arnis-logo {
-  width: 30%;
-  height: auto;
+/* Format toggle (Java | Bedrock) — second row of the button block */
+.format-toggle-btn {
+  flex: 1;
+  padding: 11px 8px;
+  font-size: 0.85em;
+  font-weight: 500;
+  border: none;
+  border-top: 1px solid color-mix(in oklch, #000 30%, transparent);
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+  margin-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+  letter-spacing: 0.02em;
+}
+
+.format-toggle-btn:first-of-type {
+  border-radius: 0;
+}
+
+.format-toggle-btn:last-of-type {
+  border-left: 1px solid color-mix(in oklch, #000 30%, transparent);
+}
+
+.format-toggle-btn:not(.format-active) {
+  background-color: var(--atlas-bg-elev-2);
+  color: var(--atlas-text-muted);
+}
+
+.format-toggle-btn:not(.format-active):hover {
+  background-color: var(--atlas-bg-elev);
+  color: var(--atlas-text);
+}
+
+.format-toggle-btn.format-active {
+  background-color: var(--atlas-accent);
+  color: #0a1410;
+  font-weight: 600;
+}
+
+.format-toggle-btn.format-active:hover {
+  background-color: var(--atlas-accent-bright);
+}
+
+/* ============================================================
+   Progress bar
+   ============================================================ */
+
+.progress-section {
+  margin-top: auto;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar-container {
+  flex: 1;
+  height: 10px;
+  background-color: var(--atlas-bg-elev-2);
+  border: 1px solid var(--atlas-border-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#progress-detail {
+  min-width: 40px;
+  text-align: right;
+  font-size: 0.85em;
+  color: var(--atlas-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--atlas-accent), var(--atlas-accent-bright));
+  transition: width 0.4s var(--ease);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+.footer {
+  margin-top: 8px;
+  padding-bottom: 4px;
+  text-align: center;
+  font-size: 0.8em;
+  color: var(--atlas-text-dim);
+  flex-shrink: 0;
+}
+
+.footer-link {
+  color: var(--atlas-text-dim);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.footer-link:hover {
+  color: var(--atlas-text-muted);
+}
+
+/* ============================================================
+   Modal — Settings + License + Telemetry consent
+   ============================================================ */
+
+.modal {
+  position: fixed;
+  z-index: 20001;
+  inset: 0;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: var(--atlas-bg-elev);
+  padding: 22px;
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--radius-lg);
+  width: 420px;
+  max-height: calc(90vh - 40px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+
+.settings-scrollable {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 8px;
+  position: relative;
+}
+
+/* Custom scrollbars */
+.settings-scrollable::-webkit-scrollbar,
+.license-scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.settings-scrollable::-webkit-scrollbar-track,
+.license-scrollable::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+  margin-top: 8px;
+}
+
+.settings-scrollable::-webkit-scrollbar-thumb,
+.license-scrollable::-webkit-scrollbar-thumb {
+  background-color: var(--atlas-accent-soft);
+  border-radius: 999px;
+}
+
+.settings-scrollable::-webkit-scrollbar-thumb:hover,
+.license-scrollable::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in oklch, var(--atlas-accent) 45%, transparent);
+}
+
+.license-scrollable {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-top: 12px;
+  color: var(--atlas-text-muted);
+}
+
+.close-button {
+  color: var(--atlas-text-muted);
+  font-size: 26px;
+  font-weight: 400;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.18s var(--ease);
+}
+
+.close-button:hover {
+  color: var(--atlas-text);
+}
+
+.settings-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.settings-header h2 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.settings-header .close-button {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.settings-footer {
+  flex-shrink: 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-primary {
+  background-color: var(--atlas-accent);
+  color: #0a1410;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--atlas-accent-bright);
+  color: #0a1410;
+  border-color: transparent;
+}
+
+.btn-secondary {
+  background-color: var(--atlas-bg-elev-2);
+  color: var(--atlas-text);
+  border-color: var(--atlas-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--atlas-bg-elev);
+  color: var(--atlas-text);
+}
+
+/* ============================================================
+   Settings — section headers, rows, controls
+   ============================================================ */
+
+.settings-section-header {
+  font-size: 0.68em;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--atlas-text-dim);
+  margin-top: 14px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--atlas-border-soft);
+  text-align: left;
+  font-weight: 600;
+}
+
+.settings-section-header:first-of-type {
+  margin-top: 0;
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+
+.settings-row label {
+  text-align: left;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--atlas-text);
+  font-size: 0.92em;
+}
+
+.settings-control {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.settings-control input[type="range"] {
+  width: 60%;
+  accent-color: var(--atlas-accent);
+}
+
+.settings-control input[type="text"],
+.settings-control input[type="number"] {
+  width: 100%;
+  max-width: 180px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--atlas-border);
+  background-color: var(--atlas-bg);
+  color: var(--atlas-text);
+  font-family: inherit;
+  font-size: 0.9em;
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.settings-control input[type="text"]:focus,
+.settings-control input[type="number"]:focus {
+  outline: none;
+  border-color: var(--atlas-accent);
+  box-shadow: 0 0 0 3px var(--atlas-accent-soft);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--atlas-accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Toggle accent-color was applied via per-id rules in the original
+   CSS; keep that for any IDs not covered by the generic rule above. */
+#terrain-toggle, #fillground-toggle, #interior-toggle, #roof-toggle,
+#land-cover-toggle, #disable-height-limit-toggle, #telemetry-toggle,
+#scale-value-slider {
+  accent-color: var(--atlas-accent);
+}
+
+/* ============================================================
+   Tooltip — global, body-attached element positioned via JS
+   ============================================================ */
+
+.tooltip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--atlas-accent-soft);
+  color: var(--atlas-accent-bright);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: help;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 0.18s var(--ease);
+}
+
+.tooltip-icon:hover {
+  background-color: color-mix(in oklch, var(--atlas-accent) 45%, transparent);
+}
+
+.global-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  max-width: 240px;
+  padding: 8px 12px;
+  background-color: var(--atlas-bg-elev);
+  color: var(--atlas-text);
+  border: 1px solid var(--atlas-accent);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  text-align: center;
+  box-shadow: var(--shadow-md);
   opacity: 0;
-  transform: scale(0) rotate(-10deg);
-  animation: zoomInLogo 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  visibility: hidden;
+  transition: opacity 0.15s var(--ease), visibility 0.15s var(--ease);
+  z-index: 30000;
+  pointer-events: none;
 }
 
-/* Keyframe Animation */
-@keyframes zoomInLogo {
-  0% {
-    transform: scale(0) rotate(-10deg);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(1.05) rotate(2deg);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
-  }
+.global-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.global-tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  bottom: -12px;
+  border-top-color: var(--atlas-accent);
+  transform: translateX(-50%);
+}
+
+.global-tooltip.flipped .global-tooltip-arrow {
+  bottom: auto;
+  top: -12px;
+  border-top-color: transparent;
+  border-bottom-color: var(--atlas-accent);
+}
+
+.global-tooltip-body {
+  position: relative;
+}
+
+/* ============================================================
+   Inputs — bbox + save path in main panel and modal
+   ============================================================ */
+
+.bbox-input-container {
+  margin-bottom: 18px;
+}
+
+.bbox-input-container label {
+  display: block;
+  margin-bottom: 6px;
+  text-align: left;
+  font-size: 0.9em;
+  color: var(--atlas-text-muted);
+}
+
+#bbox-coords,
+#save-path {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--atlas-bg);
+  color: var(--atlas-text);
+  font-size: 0.9em;
+  font-family: inherit;
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+#bbox-coords:focus,
+#save-path:focus {
+  outline: none;
+  border-color: var(--atlas-accent);
+  box-shadow: 0 0 0 3px var(--atlas-accent-soft);
+}
+
+/* Save path: input + browse-button compound control */
+.save-path-control {
+  gap: 0;
+}
+
+.save-path-input {
+  max-width: 200px !important;
+  font-size: 0.85em !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  border-right: none !important;
+}
+
+.save-path-browse {
+  background: none;
+  border: 1px solid var(--atlas-border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0 8px;
+  margin-top: 0;
+  box-shadow: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.save-path-browse:hover {
+  background: var(--atlas-accent-soft);
+  border-color: var(--atlas-accent);
+}
+
+.save-path-browse svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--atlas-accent-bright);
+}
+
+/* Rotation angle input */
+.rotation-control {
+  gap: 4px;
+}
+
+.rotation-control input[type="number"] {
+  width: 60px !important;
+  max-width: 60px !important;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.rotation-unit {
+  font-weight: 500;
+  color: var(--atlas-text-muted);
+  font-size: 0.92em;
+}
+
+/* Clear-cache button: inline in the settings row, accent-outline style.
+   Success/error feedback is a brief class-driven flash so the row
+   doesn't reflow between idle and confirming states. */
+.clear-cache-button {
+  background: transparent;
+  border: 1px solid var(--atlas-accent);
+  border-radius: var(--radius-sm);
+  color: var(--atlas-accent-bright);
+  padding: 4px 14px;
+  margin: 0;
+  box-shadow: none;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 500;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease),
+              border-color 0.3s var(--ease), opacity 0.18s var(--ease);
+}
+
+.clear-cache-button:hover:not(:disabled):not(.is-success):not(.is-error) {
+  background: var(--atlas-accent-soft);
+  color: var(--atlas-accent-bright);
+}
+
+.clear-cache-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.clear-cache-button.is-success {
+  background: var(--atlas-accent);
+  color: #0a1410;
+  border-color: var(--atlas-accent);
+}
+
+.clear-cache-button.is-error {
+  background: var(--atlas-danger);
+  color: #fff;
+  border-color: var(--atlas-danger);
+}
+
+/* License button row at the bottom of settings modal */
+.license-button-row {
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.license-button {
+  width: 80% !important;
+  font-size: 0.9em;
+}
+
+/* ============================================================
+   Dropdowns — generation mode, language, theme
+   ============================================================ */
+
+.generation-mode-dropdown,
+.language-dropdown,
+.theme-dropdown {
+  width: 100%;
+  max-width: 180px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--atlas-border);
+  background-color: var(--atlas-bg);
+  color: var(--atlas-text);
+  appearance: menulist;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-family: inherit;
+  transition: border-color 0.18s var(--ease);
+}
+
+.generation-mode-dropdown:hover,
+.language-dropdown:hover,
+.theme-dropdown:hover {
+  border-color: var(--atlas-accent);
+}
+
+.generation-mode-dropdown:focus,
+.language-dropdown:focus,
+.theme-dropdown:focus {
+  outline: none;
+  border-color: var(--atlas-accent);
+  box-shadow: 0 0 0 3px var(--atlas-accent-soft);
+}
+
+.generation-mode-dropdown option,
+.language-dropdown option,
+.theme-dropdown option {
+  padding: 5px;
+  font-size: 0.95em;
+  background-color: var(--atlas-bg-elev);
+  color: var(--atlas-text);
+}
+
+/* ============================================================
+   Spacers reserved for old sections — kept to preserve any
+   legacy class hooks that might exist in user save state or
+   third-party language packs.
+   ============================================================ */
+
+.terrain-toggle-container,
+.fillground-toggle-container,
+.interior-toggle-container,
+.roof-toggle-container,
+.scale-slider-container {
+  margin: 14px 0;
+}
+
+.scale-slider-container label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+#slider-value {
+  margin-left: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--atlas-accent-bright);
+}
+
+#selected-directory {
+  font-size: 0.95em;
+  margin-top: 6px;
+  color: var(--atlas-text-muted);
 }
