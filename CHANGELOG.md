@@ -13,7 +13,23 @@ ships a new version, we may sync and rebase to align again.
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- **Server-bundle export**: new `--server-bundle` CLI flag. After
+  generating a Java world, also produces a `<world_dir>_server.zip`
+  containing the world plus a starter `server.properties`, `eula.txt`,
+  and a README explaining how to drop it next to a Paper/Spigot/vanilla
+  server jar and run. Implementation in `src/server_bundle.rs`. The
+  `zip` crate is no longer gated behind the `bedrock` feature so
+  server-bundle works on `--no-default-features` builds too.
+
+### Changed
+
+- **README rebuild plan**: explicit completion state per step. Steps 1,
+  2, 3 (visual refresh), 5, 8, 9 marked complete. Step 4 (workspace
+  split) marked deferred. Native `.litematic` export removed from
+  Step 5's scope (Litematica imports `.schem` natively, so the
+  engineering cost isn't worth it).
 
 ## [2.7.2] — 2026-04-27
 

@@ -53,14 +53,14 @@ nix run github:YOUR_REMOTE/atlasmc -- --terrain --path=YOUR_PATH/.minecraft/save
 Atlasmc's rebrand and modernization is tracked as a nine-step plan:
 
 1. **Rename and identity** — rebrand the package, binary, Tauri identifier, and Linux desktop entry; remove upstream-only network endpoints. *(complete)*
-2. **License and attribution** — bundled `NOTICE` file, fork-aware GUI license screen, and this README. *(in progress)*
-3. **Frontend modernization** — keep plain HTML/JS for now; revisit a Vite + framework rewrite once the rebrand is stable.
-4. **Cargo workspace split** — split into `core`, `elevation`, `world-java`, `world-bedrock`, `cli`, and `gui` crates.
-5. **Pluggable integrations** — make Overpass mirrors, elevation providers, and output formats pluggable; add `.litematic` / `.schem` schematic export and a multiplayer-server bundle output.
+2. **License and attribution** — bundled `NOTICE` file, fork-aware GUI license screen, and this README. *(complete)*
+3. **Frontend modernization** — visual refresh of the GUI to match the marketing site; build tooling rewrite deferred. *(complete — visual refresh)*
+4. **Cargo workspace split** — split into `core`, `elevation`, `world-java`, `world-bedrock`, `cli`, and `gui` crates. *(deferred)*
+5. **Pluggable integrations** — pluggable Overpass mirrors via `--overpass-url`, pluggable elevation providers (already abstracted), `WorldFormat` enum for output formats, `.schem` Sponge Schematic export via `--schem`, and a multiplayer-server bundle export via `--server-bundle`. Native `.litematic` is intentionally skipped — Litematica's importer reads `.schem` files, so the engineering cost of a separate format isn't worth it. *(complete)*
 6. **Feature expansion** — plugin API for custom OSM element processors, headless server mode with a REST/WebSocket API, hosted web generator, biome/season variants.
 7. **Funding** — GitHub Sponsors, Open Collective, Polar.sh, optional paid hosted tier. No token deployment.
-8. **CI/CD parity** — Windows/Linux/macOS-universal Tauri builds via GitHub Actions, SBOM generation, `cargo audit` and `cargo deny`, signed releases.
-9. **Docs site** — Astro/Next.js-based replacement for the upstream `arnismc.com`.
+8. **CI/CD parity** — Windows/Linux/macOS-universal Tauri builds via GitHub Actions, SBOM generation, `cargo audit` and `cargo deny`, signed releases. *(complete — release pipeline + audit; SBOM and real signing pending)*
+9. **Docs site** — Astro/Next.js-based replacement for the upstream `arnismc.com`. *(complete — initial)*
 
 ## Contributing
 

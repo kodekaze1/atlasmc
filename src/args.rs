@@ -34,6 +34,13 @@ pub struct Args {
     #[arg(long)]
     pub schem: bool,
 
+    /// After generating a Java world, also produce a server-ready zip alongside
+    /// it (`<world_dir>_server.zip`) containing the world, a starter
+    /// `server.properties`, `eula.txt`, and a README. Drop next to a Paper or
+    /// vanilla server jar, accept Mojang's EULA, and run.
+    #[arg(long, conflicts_with_all = ["bedrock", "schem"])]
+    pub server_bundle: bool,
+
     /// Downloader method (requests/curl/wget) (optional)
     #[arg(long, default_value = "requests")]
     pub downloader: String,

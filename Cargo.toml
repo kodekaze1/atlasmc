@@ -13,7 +13,7 @@ overflow-checks = true
 [features]
 default = ["gui"]
 gui = ["tauri", "tauri-plugin-log", "tauri-plugin-shell", "tokio", "rfd", "tauri-build", "bedrock"]
-bedrock = ["bedrockrs_level", "bedrockrs_shared", "nbtx", "zip", "byteorder", "vek", "rusty-leveldb"]
+bedrock = ["bedrockrs_level", "bedrockrs_shared", "nbtx", "byteorder", "vek", "rusty-leveldb"]
 
 [build-dependencies]
 tauri-build = {version = "2", optional = true}
@@ -55,7 +55,7 @@ bedrockrs_level = { git = "https://github.com/bedrock-crustaceans/bedrock-rs", r
 bedrockrs_shared = { git = "https://github.com/bedrock-crustaceans/bedrock-rs", rev = "7ef268b", package = "bedrockrs_shared", optional = true }
 nbtx = { git = "https://github.com/bedrock-crustaceans/nbtx", optional = true }
 vek = { version = "0.17", optional = true }
-zip = { version = "0.6", default-features = false, features = ["deflate"], optional = true }
+zip = { version = "0.6", default-features = false, features = ["deflate"] }
 rusty-leveldb = { version = "3", optional = true }
 
 [target.'cfg(windows)'.dependencies]

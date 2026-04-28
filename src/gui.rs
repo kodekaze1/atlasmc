@@ -1020,6 +1020,8 @@ fn gui_start_generation(
                 // existing format toggle, the Tauri command surface, and
                 // the world-creation flow; deferred to a follow-up.
                 schem: false,
+                // GUI doesn't expose server-bundle export yet; CLI-only for v1.
+                server_bundle: false,
                 downloader: "requests".to_string(),
                 // GUI uses default public Overpass mirrors. Custom URLs are
                 // a CLI-only power-user feature for v1.

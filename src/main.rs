@@ -25,6 +25,7 @@ mod overture;
 #[cfg(feature = "gui")]
 mod progress;
 mod retrieve_data;
+mod server_bundle;
 #[cfg(feature = "gui")]
 mod telemetry;
 #[cfg(test)]
@@ -310,7 +311,7 @@ fn run_cli() {
             }
 
             // For Java Edition, update spawn point in level.dat if provided
-            if !args.bedrock {
+            if !args.bedrock && !args.schem {
                 if let (Some((spawn_x, spawn_z)), Some(spawn_y)) = (spawn_point, spawn_y_for_java) {
                     if let Err(e) = world_utils::set_spawn_in_level_dat(
                         &generation_path,
@@ -326,12 +327,46 @@ fn run_cli() {
                     }
                 }
             }
+
+            // Server bundle post-processing: zip the just-generated Java world
+            // together with a starter server.properties + eula.txt + README.
+            if args.server_bundle && !args.bedrock && !args.schem {
+                let bundle_path = derive_server_bundle_path(&generation_path);
+                match server_bundle::create_server_bundle(&generation_path, &bundle_path) {
+                    Ok(_) => {
+                        println!(
+                            "{} Server bundle written to: {}",
+                            "Done!".green().bold(),
+                            bundle_path.display()
+                        );
+                    }
+                    Err(e) => {
+                        eprintln!(
+                            "{} Failed to create server bundle: {}",
+                            "Warning:".yellow().bold(),
+                            e
+                        );
+                    }
+                }
+            }
         }
         Err(e) => {
             eprintln!("{} {}", "Error:".red().bold(), e);
             std::process::exit(1);
         }
     }
+}
+
+/// Build the output zip path for a server bundle from the Java world dir.
+/// Sibling-named so users see them next to each other in their saves folder:
+/// `Atlasmc World 1: Manhattan` → `Atlasmc World 1: Manhattan_server.zip`.
+fn derive_server_bundle_path(world_dir: &std::path::Path) -> PathBuf {
+    let parent = world_dir.parent().unwrap_or_else(|| std::path::Path::new("."));
+    let stem = world_dir
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("atlasmc-world");
+    parent.join(format!("{stem}_server.zip"))
 }
 
 fn main() {
