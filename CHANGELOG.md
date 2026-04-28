@@ -15,6 +15,43 @@ ships a new version, we may sync and rebase to align again.
 
 Nothing yet.
 
+## [2.7.2] — 2026-04-27
+
+### Added
+
+- **Sponge Schematic export**: new `--schem` CLI flag and
+  `WorldFormat::SpongeSchematic` enum variant. Produces a gzipped
+  Sponge Schematic v2 `.schem` file readable by WorldEdit,
+  FastAsyncWorldEdit, and Litematica's importer. Blocks-only for v1
+  (no block entities, entities, biomes, or block-state properties);
+  CLI-only for v1 (the GUI Java/Bedrock toggle is unchanged).
+  Implementation lives in `src/world_editor/schematic.rs`.
+- **Pluggable Overpass mirrors**: new `--overpass-url <URL>` CLI flag
+  (repeatable) overrides the default public-mirror primary list. The
+  fallback list still kicks in if every supplied URL fails. Useful
+  for self-hosted Overpass instances and paid proxies.
+- `CONTRIBUTING.md`, `SECURITY.md`, and `CHANGELOG.md` for project
+  hygiene.
+
+### Changed
+
+- **Visual refresh of the desktop GUI**: aesthetic alignment with the
+  marketing site at atlasmc-web.vercel.app. Atlasmc green (oklch
+  0.74 0.18 145) replaces the inherited Arnis amber; dark blue-grey
+  background; Pixelify Sans wordmark logo replaces louis-e's PNG;
+  refined buttons, inputs, modal, settings rows, progress bar, search
+  box. All JS class hooks and Tauri command surface preserved.
+- `CODE_OF_CONDUCT.md` enforcement contact email changed from upstream
+  Arnis's `info@louisdev.de` to the Atlasmc maintainer's email plus
+  the GitHub Security Advisory channel.
+
+### Removed
+
+- Self-signed Windows code-signing pipeline. Self-signed binaries get
+  the same SmartScreen treatment as unsigned ones, so the pipeline
+  added complexity without helping users. A real Authenticode cert
+  upgrade can be wired in here when one is available.
+
 ## [2.7.1] — 2026-04-27
 
 First release under the Atlasmc brand. Forked from upstream Arnis
