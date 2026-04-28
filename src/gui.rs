@@ -1021,6 +1021,9 @@ fn gui_start_generation(
                 // the world-creation flow; deferred to a follow-up.
                 schem: false,
                 downloader: "requests".to_string(),
+                // GUI uses default public Overpass mirrors. Custom URLs are
+                // a CLI-only power-user feature for v1.
+                overpass_url: Vec::new(),
                 scale: world_scale,
                 ground_level,
                 terrain: terrain_enabled,
@@ -1078,7 +1081,7 @@ fn gui_start_generation(
             }
 
             // Run data fetch and world generation (standard mode: objects + terrain, or objects only)
-            match retrieve_data::fetch_data_from_overpass(args.bbox, args.debug, "requests", None) {
+            match retrieve_data::fetch_data_from_overpass(args.bbox, args.debug, "requests", None, &args.overpass_url) {
                 Ok(raw_data) => {
                     let (mut parsed_elements, mut xzbbox) =
                         osm_parser::parse_osm_data(raw_data, args.bbox, args.scale, args.debug);

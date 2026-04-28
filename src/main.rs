@@ -172,6 +172,7 @@ fn run_cli() {
             args.debug,
             args.downloader.as_str(),
             args.save_json_file.as_deref(),
+            &args.overpass_url,
         ),
     }
     .expect("Failed to fetch data");

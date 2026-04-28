@@ -123,18 +123,26 @@ pub fn fetch_data_from_overpass(
     debug: bool,
     download_method: &str,
     save_file: Option<&str>,
+    custom_overpass_urls: &[String],
 ) -> Result<OsmData, Box<dyn std::error::Error>> {
     println!("{} Fetching data...", "[1/7]".bold());
     emit_gui_progress_update(1.0, "Fetching data...");
 
-    // List of Overpass API servers.
-    // Atlasmc fork: removed the upstream-only api.arnismc.com mirror so this
-    // fork doesn't hit louis-e's private infrastructure.
-    let api_servers: Vec<&str> = vec![
+    // List of Overpass API servers. If the caller passed any custom URLs,
+    // they replace the public-mirror primary list (so a self-hosted
+    // Overpass instance or paid proxy is the only thing tried first).
+    // Atlasmc fork: removed the upstream-only api.arnismc.com mirror so
+    // this fork doesn't hit louis-e's private infrastructure.
+    let default_servers: Vec<&str> = vec![
         "https://overpass-api.de/api/interpreter",
         "https://lz4.overpass-api.de/api/interpreter",
         "https://z.overpass-api.de/api/interpreter",
     ];
+    let api_servers: Vec<&str> = if custom_overpass_urls.is_empty() {
+        default_servers
+    } else {
+        custom_overpass_urls.iter().map(|s| s.as_str()).collect()
+    };
     let fallback_api_servers: Vec<&str> = vec![
         "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
         "https://overpass.private.coffee/api/interpreter",

@@ -38,6 +38,15 @@ pub struct Args {
     #[arg(long, default_value = "requests")]
     pub downloader: String,
 
+    /// Override the primary Overpass API server list. Can be specified
+    /// multiple times: `--overpass-url URL1 --overpass-url URL2`. The
+    /// default list of public Overpass mirrors is replaced, but the
+    /// fallback list still kicks in if every supplied URL fails. Useful
+    /// for pointing at a self-hosted Overpass instance, a paid proxy, or
+    /// a regional mirror that's faster from your network.
+    #[arg(long, value_name = "URL")]
+    pub overpass_url: Vec<String>,
+
     /// World scale to use, in blocks per meter
     #[arg(long, default_value_t = 1.0)]
     pub scale: f64,
