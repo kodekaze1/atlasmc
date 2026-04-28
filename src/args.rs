@@ -25,8 +25,14 @@ pub struct Args {
     pub path: Option<PathBuf>,
 
     /// Generate a Bedrock Edition world (.mcworld) instead of Java Edition
-    #[arg(long)]
+    #[arg(long, conflicts_with = "schem")]
     pub bedrock: bool,
+
+    /// Generate a Sponge Schematic (.schem) file instead of a full Minecraft world.
+    /// The output is a single .schem file at the path given by --output-dir,
+    /// readable by WorldEdit, FastAsyncWorldEdit, and Litematica.
+    #[arg(long)]
+    pub schem: bool,
 
     /// Downloader method (requests/curl/wget) (optional)
     #[arg(long, default_value = "requests")]
@@ -97,7 +103,28 @@ pub struct Args {
 /// For Java Edition: `--path` is required. If the directory doesn't exist, it will be created.
 /// For Bedrock Edition (`--bedrock`): `--path` is optional (defaults to Desktop output).
 pub fn validate_args(args: &Args) -> Result<(), String> {
-    if args.bedrock {
+    if args.schem {
+        // Schematic: --output-dir is required and is the .schem file path.
+        // Parent directory must exist; the file itself may or may not.
+        let path = args.path.as_ref().ok_or_else(|| {
+            "--output-dir is required with --schem and should be the .schem file path."
+                .to_string()
+        })?;
+        if path.exists() && path.is_dir() {
+            return Err(format!(
+                "--output-dir must be a file path for --schem, got a directory: {}",
+                path.display()
+            ));
+        }
+        if let Some(parent) = path.parent() {
+            if !parent.as_os_str().is_empty() && !parent.exists() {
+                return Err(format!(
+                    "Parent directory does not exist: {}",
+                    parent.display()
+                ));
+            }
+        }
+    } else if args.bedrock {
         // Bedrock: path is optional; if provided, it must be an existing directory
         if let Some(ref path) = args.path {
             if !path.exists() {

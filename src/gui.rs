@@ -957,6 +957,17 @@ fn gui_start_generation(
                     progress::emit_world_name_update(&lvl_name);
                     (output_path, Some(lvl_name))
                 }
+                WorldFormat::SpongeSchematic => {
+                    // GUI doesn't surface schematic export yet — the format
+                    // toggle only offers Java and Bedrock. If we ever get
+                    // here, fall back to Java behavior to avoid crashing.
+                    let updated_path = if is_new_world {
+                        add_localized_world_name(world_path.clone(), &bbox)
+                    } else {
+                        world_path.clone()
+                    };
+                    (updated_path, None)
+                }
             };
 
             // Calculate MC spawn coordinates from lat/lng if spawn point was provided
@@ -1004,6 +1015,11 @@ fn gui_start_generation(
                     world_path
                 }),
                 bedrock: world_format == WorldFormat::BedrockMcWorld,
+                // GUI doesn't expose schematic export yet — that's CLI-only
+                // for v1. Adding a Java/Bedrock/Schem toggle would touch the
+                // existing format toggle, the Tauri command surface, and
+                // the world-creation flow; deferred to a follow-up.
+                schem: false,
                 downloader: "requests".to_string(),
                 scale: world_scale,
                 ground_level,

@@ -112,14 +112,20 @@ fn run_cli() {
     }
 
     // Determine world format and output path
-    let world_format = if args.bedrock {
+    let world_format = if args.schem {
+        world_editor::WorldFormat::SpongeSchematic
+    } else if args.bedrock {
         world_editor::WorldFormat::BedrockMcWorld
     } else {
         world_editor::WorldFormat::JavaAnvil
     };
 
     // Build the generation output path and level name
-    let (generation_path, level_name) = if args.bedrock {
+    let (generation_path, level_name) = if args.schem {
+        // Schematic: --output-dir is the destination .schem file (validated above).
+        let out_path = args.path.clone().expect("validated to be present");
+        (out_path, None)
+    } else if args.bedrock {
         // Bedrock: generate .mcworld file in user-specified path or Desktop
         let output_dir = args
             .path

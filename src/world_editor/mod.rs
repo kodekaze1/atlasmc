@@ -11,6 +11,7 @@
 
 mod common;
 mod java;
+mod schematic;
 
 #[cfg(feature = "bedrock")]
 pub mod bedrock;
@@ -92,6 +93,9 @@ pub enum WorldFormat {
     JavaAnvil,
     /// Bedrock Edition .mcworld format
     BedrockMcWorld,
+    /// Sponge Schematic v2 (.schem) — single-file portable schematic
+    /// readable by WorldEdit, FastAsyncWorldEdit, Litematica.
+    SpongeSchematic,
 }
 
 /// Metadata saved with the world
@@ -322,6 +326,12 @@ impl<'a> WorldEditor<'a> {
             }
             crate::world_editor::WorldFormat::BedrockMcWorld => {
                 self.set_bedrock_banner_block_entity_absolute(x, y, z, base_color, patterns);
+            }
+            crate::world_editor::WorldFormat::SpongeSchematic => {
+                // Block entities (banner patterns, sign text, chest contents)
+                // are not written by the v1 schematic exporter. The banner
+                // block itself was already placed above; the patterns/colors
+                // are dropped.
             }
         }
     }
@@ -1049,6 +1059,7 @@ impl<'a> WorldEditor<'a> {
             match self.format {
                 WorldFormat::JavaAnvil => "Java Edition (Anvil)",
                 WorldFormat::BedrockMcWorld => "Bedrock Edition (.mcworld)",
+                WorldFormat::SpongeSchematic => "Sponge Schematic (.schem)",
             }
         );
 
@@ -1074,6 +1085,28 @@ impl<'a> WorldEditor<'a> {
                 }
             }
             WorldFormat::BedrockMcWorld => self.save_bedrock(),
+            WorldFormat::SpongeSchematic => {
+                if let Err(e) = schematic::write_sponge_schematic(
+                    &self.world,
+                    self.xzbbox,
+                    None,
+                    &self.world_dir,
+                ) {
+                    let user_msg = if is_disk_full_error(e.as_ref()) {
+                        "Not enough disk space available.".to_string()
+                    } else {
+                        format!("Failed to write schematic: {}", e)
+                    };
+                    eprintln!("{}", user_msg);
+                    #[cfg(feature = "gui")]
+                    {
+                        send_log(LogLevel::Error, &user_msg);
+                        emit_gui_error(&user_msg);
+                    }
+                    // Convert the non-Send/Sync error to a Send+Sync one.
+                    return Err(format!("schematic export failed: {e}").into());
+                }
+            }
         }
 
         Ok(())
