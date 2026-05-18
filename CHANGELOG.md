@@ -52,7 +52,7 @@ ships a new version, we may sync and rebase to align again.
 ### Changed
 
 - **Visual refresh of the desktop GUI**: aesthetic alignment with the
-  marketing site at atlasmc-web.vercel.app. Atlasmc green (oklch
+  marketing site at atlasmc-web-opal.vercel.app. Atlasmc green (oklch
   0.74 0.18 145) replaces the inherited Arnis amber; dark blue-grey
   background; Pixelify Sans wordmark logo replaces louis-e's PNG;
   refined buttons, inputs, modal, settings rows, progress bar, search

@@ -55,7 +55,7 @@ view-distance=10
 simulation-distance=10
 allow-flight=true
 white-list=false
-motd=An Atlasmc-generated world. https://atlasmc-web.vercel.app/
+motd=An Atlasmc-generated world. https://atlasmc-web-opal.vercel.app/
 ";
 
 const DEFAULT_EULA: &str = "\
@@ -106,7 +106,7 @@ Atlasmc is an open-source desktop app that generates Minecraft worlds
 from real-world OpenStreetMap data. It's a fork of Arnis by Louis Erbkamm,
 licensed under Apache 2.0.
 
-- Site: https://atlasmc-web.vercel.app/
+- Site: https://atlasmc-web-opal.vercel.app/
 - Code: https://github.com/kodekaze1/atlasmc
 - Upstream Arnis: https://github.com/louis-e/arnis
 

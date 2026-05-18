@@ -1,5 +1,5 @@
 :root {
-  /* Brand tokens — match the marketing site at atlasmc-web.vercel.app
+  /* Brand tokens — match the marketing site at atlasmc-web-opal.vercel.app
      so the desktop app and the website read as one product. */
   --atlas-bg: oklch(0.16 0.005 240);
   --atlas-bg-elev: oklch(0.21 0.008 240);
